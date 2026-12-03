@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from common import ROOT as root, html_files
 # Production domain for sitemap.xml. Change here if the domain changes.
 SITE_URL = 'https://redrawnvalley.vercel.app'
-SECTIONS = {'': 'Home', 'a-z': 'A–Z index', 'guide': 'Field guide', 'studies': 'Studies', 'notes': 'Notes', 'lab': 'Lab notes', 'map': 'Valley map', 'topics': 'Topics', 'log': 'Sketchbook log', 'about': 'About', 'sitemap': 'Sitemap', 'sources': 'Sources'}
+SECTIONS = {'': 'Home', 'a-z': 'A–Z index', 'guide': 'Field guide', 'studies': 'Studies', 'notes': 'Notes', 'lab': 'Lab notes', 'map': 'Valley map', 'topics': 'Topics', 'log': 'Sketchbook log', 'about': 'About', 'sitemap': 'Sitemap', 'sources': 'Sources', 'renovations': 'Renovations'}
 SKIP_TAGS = {'script', 'style', 'svg', 'noscript', 'nav', 'footer', 'template'}
 TEXT_CAP = 6000
 

@@ -570,3 +570,18 @@ One sheet of every figure from the studies, notes and field guide. Nothing is li
 - **URL state**: `?source=&type=&topic=&q=&size=l` and `#<drawing id>`. Keys `[` and `]` step through drawings in the lightbox.
 - **Embedding**: `drawings/index.html?embed=1&limit=6` is the live demo in `lab/drawings-gallery/`.
 - Limits: type and topic are guesses; a figure whose stages are not marked with `data-scrolly` shows only its last state.
+
+## Renovations gallery (`renovations/`, `assets/rds/renovations.css`, `renovations.js`)
+
+Before-and-after renders of real places, one card each, linked to the study that holds the numbers and limits. Cards are written by hand in `renovations/index.html`; the page has no generator.
+
+- **Card** `rv-reno` (a `rds-card`): a shared `rv-compare` slider (the same Today / Proposed buttons and drag as the home hero and study renders), then `rds-card__body` with the eyebrow (type and study), title, one paragraph and `rv-reno__facts` (`dt`/`dd` rows: Model, Renders, Not covered). Every card ends in a link to its study's render section (`#sec05`). Write the Not covered row for every project: what the render does not show.
+- **Type filter**: each card carries `data-type` and `data-type-label`. `renovations.js` builds one button per type with a count, but only once two or more types exist. `?type=<type>` keeps the choice in the URL.
+- **All-cards switch**: `[data-reno-all]` clicks every card's own Today or Proposed button, so each slider and its label move together.
+- **Planned work** is `rds-row` rows, never cards. A place is listed as a card only once its study and renders are published.
+- **Layout**: one column on a phone, two from 800px. Slider stage 16:10 with a hairline bottom rule. `[hidden]` cards stay hidden (the grid sets `display`).
+- **Art**: the banner uses `data-seed="renovations"` (page slug), as DESIGN.md > Motifs asks.
+- **Adding a project**: add a `rv-reno` card with `data-type`, `data-type-label` and an `id`; point the two `rv-compare` images at the study's `render/` folder with the same `srcset` and `sizes` pattern as the study; keep the slider stage and card sizes unchanged. Add the study to `studies/index.html` and the home page as usual.
+- **Limits**: the gallery reads no data file. `scripts/check.py` catches a missing image or study link (it checks every local `href` and `src`), but not a card whose `data-type` is wrong; filters and counts are only as good as that attribute.
+- **Class clash**: the compare layers `.rv-before` / `.rv-after` share names with the essay section `.rv-after` in `notes.css` (block padding). Any page that loads `notes.css` and shows a compare must clear that padding, as `renovations.css` does. Renaming the essay class is the cleaner fix; it sits in the notes area, so it is not done here.
+- **Menus**: listed in Explore (`assets/site-shell.js`), in the sitemap page, and in the search index through `scripts/build_index.py` (section `renovations`).
