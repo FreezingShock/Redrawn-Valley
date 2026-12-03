@@ -74,7 +74,8 @@ Headlines are sentences that state the finding ("Soil, not trees, is the hard pa
 - **Accordion** `rds-acc` using `<details>`; **Field/Input** `rds-field`, `rds-input` (44px, `--error` state uses rust).
 - **Contents rail** `rds-toc` + `data-rds-toc`: left-edge ticks, current one thick brick with its label, expands on hover, hidden under 1240px.
 - **Footer** `rds-footer` (ink band; built by `site-shell.js`: brand and about-the-author line, then Explore, Studies, Field guide, Notes and Lab notes columns filled from the search index, then the disclaimer, a "Last updated" stamp (`updated` in `search-index.json`, which `build_index.py` moves only when indexed content changes) and a back-to-top link. Long titles clamp to two lines; Email and GitHub links sit in the base line).
-- **Site-only (`site.css`, `rv-` prefix)**: `rv-compare` + `rv-seg` (Today/Proposed segmented toggle), `rv-feature` (featured study card), `rv-facts` (3 big serif numbers), `rv-steps`/`rv-step` (numbered method, first number brick), `rv-note`, `rv-about`, `rv-planned` (dimmed placeholder rows).
+- **Compare** `rv-compare` + `rv-seg` (Today/Proposed segmented toggle) live in `rds.css` so studies can use them; the toggle is `assets/site.js` (load it on any page with `[data-rv-compare]`), Slide mode is `interact.js`. Layers can hold an SVG or an `<img>` (cover-fit).
+- **Site-only (`site.css`, `rv-` prefix)**: `rv-feature` (featured study card), `rv-facts` (3 big serif numbers), `rv-steps`/`rv-step` (numbered method, first number brick), `rv-note`, `rv-about`, `rv-planned` (dimmed placeholder rows).
 
 ## Shared shell, breadcrumbs and search (`assets/site-shell.js`)
 
@@ -137,6 +138,7 @@ Components (prefix `rv-`, tokens only):
 - Legacy study-script hooks (keep as is): `rds-view` (reveal), `rds-split`/`rds-w` (headline words), `rds-draw` with `.s`/`.f`, `kt` rail, `kstep`/`data-scrolly`, `data-toc`.
 
 - **Study 02 drawings are generated from public parcel data**: `python3 scripts/art_fallbrook.py` redraws the parcel plan, the staged frontage plan and the section from `scripts/data/fallbrook_parcels.py` (City of Los Angeles parcel outlines) and the design numbers at the top of the script, with asserts. Study-specific styles live in `studies/<slug>/study.css` (`fb-` prefix); drawing classes (`dk`, `df-*`, `dt`) are the same as study 01.
+- **Study 02 renders** (section 05): Blender renders of one storefront, saved as webp in `studies/fallbrook-edge/render/` at two widths (`-800` and `-1600`, or `-480`/`-768` for the portrait pair) and served with `srcset`/`sizes`, `loading="lazy"` and fixed width/height. Before/after pairs use the shared `rv-compare` with `<img>` layers (`fb-render`, `fb-render--tall` for 3:4); the build video `fb-video` (H.264, 720p, no audio, poster webp) plays muted and looping only while on screen and never under reduced motion (`studies/fallbrook-edge/render.js`); stills sit in `fb-gallery` (two columns at 760px, `fb-shot--wide` spans both). Keep photos under about 250 KB each.
 - **Study 03 pieces** (`studies/ventura-topanga-corner`, drawings from `scripts/art_ventura_corner.py`): staged layers `.stg-fN` (appear at stage N) and `.stg-uN` (shown until stage N), driven by `data-st` on `[data-scrolly]`; distance bars `vt-bars` (rows on a mile axis with a quarter-mile rule); `vt-ledger` (two-number table); `vt-loop` (two panels animated on a 12 s loop, static under reduced motion); `vt-rows` (study rows with a fixed meta column). Plan drawings are generated from dimensions in feet.
 
 **Adding a study**

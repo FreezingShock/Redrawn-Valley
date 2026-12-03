@@ -1,4 +1,4 @@
-/* Redrawn Valley: before/after toggle on the home page. the Redrawn Design System's rds.js handles reveals and drawings. */
+/* Redrawn Valley: before/after toggle for every [data-rv-compare] (home hero, study renders). the Redrawn Design System's rds.js handles reveals and drawings. */
 (function () {
   var figs = document.querySelectorAll('[data-rv-compare]');
   Array.prototype.forEach.call(figs, function (fig) {
