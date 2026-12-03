@@ -1,0 +1,44 @@
+/* Renovations gallery (renovations/index.html, renovations.js). Tokens only; see DESIGN.md > Renovations gallery.
+   The before/after slider is the shared rv-compare (rds.css, interact.css); this file only lays it out. */
+
+.rv-reno-head{margin-bottom:var(--space-12)}
+.rv-reno-section{padding-block:var(--space-12) var(--space-16)}
+
+/* toolbar: type filter on the left, count and the all-cards view switch on the right; wraps at phone width */
+.rv-reno-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--space-4) var(--space-6);margin-bottom:var(--space-8)}
+.rv-reno-bar__group{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3) var(--space-4)}
+.rv-reno-count{margin:0;color:var(--ink-muted)}
+.rv-reno-count b{font-weight:500;color:var(--ink)}
+.rv-reno-bar .rv-seg button[aria-pressed="true"]{color:var(--ink);background:var(--paper-raised)}
+
+/* grid of project cards: one column on a phone, two from 800px */
+.rv-reno-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-8)}
+@media (min-width:800px){.rv-reno-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rv-reno[hidden]{display:none}
+
+.rv-reno{display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.rv-reno__fig{margin:0}
+/* notes.css gives the essay section .rv-after block padding; the compare layer shares that class name, so clear it here */
+.rv-reno__fig .rv-after,.rv-reno__fig .rv-before{padding-block:0}
+.rv-reno__fig .rv-compare__stage{aspect-ratio:16 / 10;border:0;border-radius:0;border-bottom:var(--rv-stroke) solid var(--edge)}
+.rv-reno__fig .rv-compare__bar{margin:0;padding:var(--space-3) var(--space-4);border-bottom:var(--rv-stroke) solid var(--line);flex-wrap:nowrap;gap:var(--space-3)}
+.rv-reno__fig .rv-compare__bar>span{font:400 var(--fs-14)/20px var(--font-sans);color:var(--ink-muted);min-width:0}
+.rv-reno__name{font-weight:500;color:var(--ink)}
+.rv-reno__fig .rv-seg button{padding:var(--space-2) var(--space-3)}
+
+.rv-reno__body{display:flex;flex-direction:column;gap:var(--space-3);flex:1 1 auto}
+.rv-reno__body .rds-card__title{margin:0}
+.rv-reno__facts{display:grid;gap:var(--space-3);margin:var(--space-4) 0 0;padding-top:var(--space-4);border-top:var(--rv-stroke) dotted var(--line-strong)}
+.rv-reno__facts>div{display:grid;grid-template-columns:minmax(0,96px) minmax(0,1fr);gap:var(--space-2) var(--space-4);align-items:baseline}
+.rv-reno__facts dt{font:500 var(--fs-13)/20px var(--font-sans);color:var(--ink);margin:0}
+.rv-reno__facts dd{font:400 var(--fs-14)/22px var(--font-sans);color:var(--ink-muted);margin:0}
+@media (max-width:480px){.rv-reno__facts>div{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}}
+
+.rv-reno__foot{margin-top:auto;padding:var(--space-4) var(--space-6) var(--space-6)}
+
+/* planned work: rows, not cards, so nothing reads as a finished project */
+.rv-reno-next{margin-top:var(--space-12);max-width:var(--measure)}
+.rv-reno-next .rds-rows{margin-top:var(--space-4)}
+
+/* a filter with nothing to show stays out of the way */
+[data-reno-filters]:empty{display:none}
