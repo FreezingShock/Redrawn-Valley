@@ -1,0 +1,71 @@
+/* Media figures: one shared system for photos, renders, before/after pairs and video (DESIGN.md > Media figures).
+   Layouts: inset (the article column, the default), bleed (wider than the column, edge to edge on phones), pair (two up),
+   split (text beside a tall figure, text sticks while the figure scrolls past) and scrub (video that follows the scroll).
+   Tokens only: every value comes from tokens.css (the --media-* group, plus the shared space, radius and stroke tokens). */
+
+.rds-media{margin:var(--media-gap) 0 0;min-width:0}
+.rds-media__frame{position:relative;overflow:hidden;aspect-ratio:var(--media-wide);border:var(--rv-stroke) solid var(--ink);border-radius:var(--rv-r-lg);background:var(--paper-sunk)}
+.rds-media--tall .rds-media__frame{aspect-ratio:var(--media-tall)}
+.rds-media__frame>img,.rds-media__frame>video{display:block;width:100%;height:100%;object-fit:cover}
+.rds-media__cap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:var(--space-1) var(--space-6);margin:var(--media-cap-gap) 0 0;font-family:var(--font-mono);font-size:var(--fs-13);line-height:20px;color:var(--ink-faint)}
+.rds-media__num{font-weight:500;color:var(--brick)}
+.rds-media__name{font-weight:500;color:var(--ink)}
+
+/* the before/after compare (rv-compare, rds.css) takes the same frame and caption as every other figure */
+.rds-media .rv-compare__stage{aspect-ratio:var(--media-wide);border:var(--rv-stroke) solid var(--ink);border-radius:var(--rv-r-lg)}
+.rds-media--tall .rv-compare__stage{aspect-ratio:var(--media-tall)}
+.rds-media .rv-compare__bar{margin-top:var(--media-cap-gap)}
+
+/* bleed: the figure runs past the text column to the edge of the window; its caption stays on the column */
+.rds-media--bleed{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}
+/* a text block that follows a figure keeps the same gap as the figures do */
+.rds-media+.rv-sec__body{margin-top:var(--media-gap)}
+.rds-media--bleed .rv-compare__bar,.rds-media--bleed .rds-media__cap{width:min(var(--container),100% - var(--rv-gutter) * 2);margin-inline:auto}
+.rds-media--bleed .rv-compare__bar{margin-top:var(--media-cap-gap)}
+@media (max-width:640px){
+  .rds-media--bleed .rv-compare__stage,.rds-media--bleed .rds-media__frame{border-inline:0;border-radius:0}
+  .rds-media--bleed .rv-compare__bar,.rds-media--bleed .rds-media__cap{width:auto;margin-inline:var(--rv-gutter)}
+}
+
+/* pair: a grid of figures, one column on a phone, two from 760px; a figure can span both */
+.rds-media-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--media-gap) var(--space-6);margin:var(--media-gap) auto 0;width:min(var(--container),100% - var(--rv-gutter) * 2)}
+.rds-media-pair>.rds-media{margin:0}
+@media (min-width:760px){
+  .rds-media-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rds-media-pair>.rds-media--span{grid-column:1 / -1}
+}
+
+/* split: text beside a figure; from 900px the text sticks while the figure is read */
+.rds-media-split{display:grid;gap:var(--space-6);align-items:start;margin:var(--media-gap) 0 0}
+.rds-media-split__text{min-width:0;max-width:var(--measure)}
+.rds-media-split>.rds-media{margin:0;min-width:0}
+.rds-media-split>.rds-media--tall{width:min(100%,var(--media-tall-max))}
+@media (min-width:900px){
+  .rds-media-split{grid-template-columns:var(--media-split-cols);gap:var(--media-split-gap)}
+  .rds-media-split__text{position:sticky;top:var(--media-stick)}
+  .rds-media-split>.rds-media--tall{justify-self:end}
+}
+
+/* scrub: the video follows the reader's scroll. The stage pins while the track is scrolled through. Without JS the
+   video keeps its native controls; media.js adds .is-live and takes the controls away in favour of the scrub. */
+.rds-scrub{margin:var(--media-gap) 0 0}
+.rds-scrub__stick{display:flex;flex-direction:column;gap:var(--media-cap-gap)}
+.rds-scrub__range{display:block;width:100%;margin:0;accent-color:var(--brick)}
+.rds-scrub__range[hidden]{display:none}
+.rds-scrub__stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2) var(--space-4);margin:0;padding:0;list-style:none;font-family:var(--font-mono);font-size:var(--fs-13);line-height:20px;color:var(--ink-faint)}
+.rds-scrub__stages li{margin:0;padding-top:var(--space-2);border-top:var(--rv-stroke) dotted var(--line-strong);transition:color var(--dur-base) var(--ease-std),border-color var(--dur-base) var(--ease-std)}
+.rds-scrub__stages li.is-on{color:var(--ink);border-top-color:var(--brick)}
+.rds-scrub.is-live{height:var(--media-scrub-span)}
+.rds-scrub.is-live .rds-scrub__stick{position:sticky;top:var(--media-stick);height:auto}
+.rds-scrub.is-live .rds-scrub__range{display:block}
+.rds-scrub.is-live .rds-scrub__video{pointer-events:none}
+@media (max-width:640px){
+  .rds-scrub.is-live{height:var(--media-scrub-span-sm)}
+  .rds-scrub__stages{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  .rds-scrub.is-live{height:auto}
+  .rds-scrub.is-live .rds-scrub__stick{position:static}
+  .rds-scrub__stages li{transition:none}
+  .rds-scrub__stages li{color:var(--ink)}
+}

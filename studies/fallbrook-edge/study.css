@@ -35,17 +35,4 @@
 .rv-study .rv-sec__body ul{padding-left:20px;margin:0 0 20px}
 .rv-study .rv-article-head__main>.rds-view{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-family:var(--font-mono);font-size:13px;color:var(--ink-faint)}
 
-/* Section 05, the render: before/after compares (rv-compare from rds.css), the build video and a small gallery. Photos are webp in render/. */
-.fb-render.rv-compare{width:min(1120px,100% - 48px);margin:var(--space-8) auto 0}
-.fb-render .rv-compare__stage{aspect-ratio:16 / 9;border:var(--rv-stroke) solid var(--ink);border-radius:var(--rv-r-lg)}
-.fb-render--tall.rv-compare{width:min(560px,100% - 48px)}
-.fb-render--tall .rv-compare__stage{aspect-ratio:3 / 4}
-.fb-render__name{font-weight:500;color:var(--ink)}
-.fb-media{position:relative;aspect-ratio:16 / 9;border:var(--rv-stroke) solid var(--ink);border-radius:var(--rv-r-lg);background:var(--paper-sunk);overflow:hidden}
-.fb-video{display:block;width:100%;height:100%;object-fit:cover}
-.fb-gallery{width:min(1120px,100% - 48px);margin:var(--space-8) auto 0;display:grid;grid-template-columns:1fr;gap:var(--space-6)}
-.fb-shot{margin:0;min-width:0}
-.fb-shot img{display:block;width:100%;height:auto;aspect-ratio:16 / 9;object-fit:cover;border:var(--rv-stroke) solid var(--ink);border-radius:var(--rv-r-lg);background:var(--paper-sunk)}
-@media (min-width:760px){.fb-gallery{grid-template-columns:1fr 1fr}.fb-shot--wide{grid-column:1 / -1}}
-.fb-render+.rv-sec__body,.fb-gallery+.rv-sec__body{margin-top:var(--space-8)}
-@media (max-width:640px){.fb-fig,.fb-gallery,.fb-render.rv-compare,.fb-render--tall.rv-compare{width:calc(100% - 40px)}}
+/* Section 05 (the render) uses the shared media system: assets/rds/media.css. Only the study-wide spacing lives here. */
