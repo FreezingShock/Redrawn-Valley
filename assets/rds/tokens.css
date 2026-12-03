@@ -131,6 +131,12 @@
   --crumb-h: 20px;   /* one breadcrumb line; the empty crumb bar reserves it so the page does not jump when the shell fills it in */
   --measure: 68ch; --container: 1120px;
   --cv-block: 900px;   /* placeholder height for off-screen sections (content-visibility, see rds.css) until the browser has drawn them once */
+  /* media figures (assets/rds/media.css, media.js): frame ratios, spacing, the bleed and scrub spans */
+  --media-wide: 16 / 9; --media-tall: 3 / 4; --media-tall-max: 520px;
+  --media-gap: var(--space-12); --media-cap-gap: var(--space-3);
+  --media-split-cols: minmax(0,5fr) minmax(0,7fr); --media-split-gap: var(--space-12);
+  --media-stick: calc(var(--rv-bar) + var(--space-8));
+  --media-scrub-span: 170vh; --media-scrub-span-sm: 140vh;
   --rv-gutter: 20px; --rv-bar: 52px; --rv-tab: 56px; --rv-safe: env(safe-area-inset-bottom,0px);
   /* phone tab bar (assets/rds/tabbar.css) */
   --tab-icon: 26px; --tab-mark-w: 52px; --tab-mark-h: 34px; --tab-stroke: 1.9; --tab-edge-stroke: 1.5px;

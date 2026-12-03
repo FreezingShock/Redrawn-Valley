@@ -138,7 +138,7 @@ Components (prefix `rv-`, tokens only):
 - Legacy study-script hooks (keep as is): `rds-view` (reveal), `rds-split`/`rds-w` (headline words), `rds-draw` with `.s`/`.f`, `kt` rail, `kstep`/`data-scrolly`, `data-toc`.
 
 - **Study 02 drawings are generated from public parcel data**: `python3 scripts/art_fallbrook.py` redraws the parcel plan, the staged frontage plan and the section from `scripts/data/fallbrook_parcels.py` (City of Los Angeles parcel outlines) and the design numbers at the top of the script, with asserts. Study-specific styles live in `studies/<slug>/study.css` (`fb-` prefix); drawing classes (`dk`, `df-*`, `dt`) are the same as study 01.
-- **Study 02 renders** (section 05): Blender renders of one storefront, saved as webp in `studies/fallbrook-edge/render/` at two widths (`-800` and `-1600`, or `-480`/`-768` for the portrait pair) and served with `srcset`/`sizes`, `loading="lazy"` and fixed width/height. Before/after pairs use the shared `rv-compare` with `<img>` layers (`fb-render`, `fb-render--tall` for 3:4); the build video `fb-video` (H.264, 720p, no audio, poster webp) plays muted and looping only while on screen and never under reduced motion (`studies/fallbrook-edge/render.js`); stills sit in `fb-gallery` (two columns at 760px, `fb-shot--wide` spans both). Keep photos under about 250 KB each.
+- **Study 02 renders** (section 05) use the shared media figures (`assets/rds/media.css`, `media.js`, next section): the front view and the lot view are before/after compares, Fig. 5 is a scrub video, Figs. 7 to 10 are a pair grid. Photos are webp in `studies/fallbrook-edge/render/` at two widths with `srcset`; keep each under about 250 KB. Fig. 5 is 720p H.264, no audio.
 - **Study 03 pieces** (`studies/ventura-topanga-corner`, drawings from `scripts/art_ventura_corner.py`): staged layers `.stg-fN` (appear at stage N) and `.stg-uN` (shown until stage N), driven by `data-st` on `[data-scrolly]`; distance bars `vt-bars` (rows on a mile axis with a quarter-mile rule); `vt-ledger` (two-number table); `vt-loop` (two panels animated on a 12 s loop, static under reduced motion); `vt-rows` (study rows with a fixed meta column). Plan drawings are generated from dimensions in feet.
 
 **Adding a study**
@@ -146,6 +146,26 @@ Components (prefix `rv-`, tokens only):
 2. Replace every `[BRACKETED CAPS]` placeholder; fill every infobox row. Keep the real/estimated callout, Measuring, Limits and Sources. Headlines state findings; every number is cited; no invented sources.
 3. Add it to `studies/index.html` (table row, topic rows), and the home page Studies section. The footer and search pick it up once `python3 scripts/build_index.py` has run.
 4. Run `python3 scripts/check.py`, then view at 375px and 1280px.
+
+## Media figures (`assets/rds/media.css`, `assets/rds/media.js`)
+
+One system for photos, renders, before/after pairs and video. Every figure is a `rds-media` figure: a bordered `rds-media__frame` (ratio from `--media-wide` or `--media-tall`) and a caption `rds-media__cap` with `<b class="rds-media__num">Fig. N</b>`, one line of fact, and an optional credit on the right. Before/after figures are `rv-compare rds-media` (the compare, its Today/Proposed/Slide toggle and its caption bar are unchanged).
+
+Layouts, one class each:
+- **Inset** (default): the article column, 68ch text and figures up to the 1120px container.
+- **Bleed** `rds-media--bleed`: runs past the column to the window edge (`calc(50% - 50vw)`). Below 640px the frame loses its side borders and corners, and the caption keeps the phone gutter. Use for one or two anchor figures per section, not every figure.
+- **Pair** `rds-media-pair`: two columns from 760px, one below. `rds-media--span` takes both columns.
+- **Split** `rds-media-split`: text beside a figure from 900px; the text sticks while the figure is read. `rds-media--tall` figures are capped at `--media-tall-max`.
+- **Scrub** `rds-scrub` > `rds-scrub__stick` (video figure, a range bar, a stage list). `media.js` makes the video follow the scroll: the track is `--media-scrub-span` tall, the stick pins while you pass through it, and `currentTime` is set from the scroll position. Stage labels carry `data-at` (seconds in the video) and light up as the video reaches them. The range bar shows progress, takes drags and arrow keys, and a scroll takes its position back.
+
+Rules:
+- No native video controls once the scrub is live (`.is-live`); without JS the video keeps its controls, and under `prefers-reduced-motion` the scroll does not move it (the bar still scrubs by hand).
+- Each scrub stage cut point was read from frames at 0.5 s steps (about ±0.3 s); re-read them if the video changes.
+- Text between two figures: at most two blocks, then a figure. A text block that follows a figure gets `--media-gap` above it (`.rds-media + .rv-sec__body`).
+- Keep the video file under about 1 MB at 720p; the scrub preloads the whole file.
+- Testing: range requests are needed to seek. `python3 -m http.server` ignores `Range`, so a seek test there shows no movement; use a server that answers range requests (Vercel does).
+
+**Where the patterns came from** (read on 2026-12-03; HTML and text only, no assets copied): Anthropic's feature article *Project Deal* (`anthropic.com/features/project-deal`) puts media between short section headings, serves its images at 1440 and 1920 wide, and labels its comparison figures with run tabs (`#run-a`, `#run-c`). Its research article *Building effective agents* (`anthropic.com/research/building-effective-agents`) sets each figure's caption as a line directly under it. Apple's newsroom article on the (RED) collection (`apple.com/newsroom/2026/11/apple-unveils-all-new-red-collection-of-products/`) marks each figure as full-bleed, big, or inline inside a body column, groups small sets as gallery figures under the article, gives every figure a "Media, <caption>" label and reveals figures on scroll, and wraps its photos in `<picture>` with more than one `<source>`. Adopted: bleed for anchors, inline for figures tied to a paragraph, pairs for sets, a caption under every figure, and srcset widths. Our own choices: the split layout, the scrub (the build-up is a sequence, so the reader drives it) and the stage list. Not checked: how Apple's product pages drive their scroll video; I did not inspect one.
 
 ## Article components (`article.css`, `article.js`)
 
